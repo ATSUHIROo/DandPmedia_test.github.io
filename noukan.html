@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NouKan(ノウカン) | 勤怠記録付き脳疲労チェックアプリ | 株式会社D&Pメディア</title>
+<meta name="description" content="出退勤の数分で脳疲労を可視化。3段階アラートで運輸・物流現場の安全を守る、勤怠記録付き脳疲労チェックアプリNouKan。">
+<meta name="keywords" content="NouKan,ノウカン,脳疲労,疲労管理,勤怠管理,点呼,PVT,運輸,物流,ドライバー,安全管理,居眠り運転防止">
+<link rel="canonical" href="https://www.dandpmedia.biz/noukan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社D&Pメディア">
+<meta property="og:title" content="NouKan(ノウカン) | 勤怠記録付き脳疲労チェックアプリ | 株式会社D&Pメディア">
+<meta property="og:description" content="出退勤の数分で脳疲労を可視化。3段階アラートで運輸・物流現場の安全を守る、勤怠記録付き脳疲労チェックアプリNouKan。">
+<meta property="og:url" content="https://www.dandpmedia.biz/noukan.html">
+<meta property="og:image" content="https://www.dandpmedia.biz/images/ogp.svg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NouKan(ノウカン) | 勤怠記録付き脳疲労チェックアプリ | 株式会社D&Pメディア">
+<meta name="twitter:description" content="出退勤の数分で脳疲労を可視化。3段階アラートで運輸・物流現場の安全を守る、勤怠記録付き脳疲労チェックアプリNouKan。">
+<meta name="twitter:image" content="https://www.dandpmedia.biz/images/ogp.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--paper:#fff;--base:#f6f7f9;
+  --blue:#0072B2;--sky:#56B4E9;--orange:#E69F00;--vermilion:#D55E00;--green:#009E73;
+  --navy:#132a45;--line:#d5dbe3;--fs:1rem;--accent:var(--blue);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:"BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--paper);font-size:var(--fs);line-height:1.9;letter-spacing:.02em}
+body.large{--fs:1.18rem}
+.en{font-family:"Outfit","BIZ UDPGothic",sans-serif}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px;border-radius:2px}
+.colorbar{display:flex;height:10px;width:100%}
+.colorbar span{flex:1}
+.colorbar .c1{background:var(--blue)}.colorbar .c2{background:var(--sky)}.colorbar .c3{background:var(--green)}
+.colorbar .c4{background:var(--orange)}.colorbar .c5{background:var(--vermilion)}.colorbar .c6{background:var(--navy)}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.7em 1.2em;z-index:200}
+.skip:focus{left:0}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;gap:.8rem;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.brand b{font-size:1.1rem;letter-spacing:.04em}
+.brand small{font-size:.66rem;color:var(--blue);font-weight:700;letter-spacing:.12em}
+nav ul{display:flex;gap:.1rem;list-style:none;flex-wrap:wrap}
+nav a{display:block;padding:.5em .7em;text-decoration:none;color:var(--ink);font-weight:700;font-size:.86rem;border-radius:6px}
+nav a:hover{background:var(--base);color:var(--blue)}
+nav a[aria-current="page"]{color:var(--accent);border-bottom:3px solid var(--accent);border-radius:6px 6px 0 0}
+.tools button{font-family:inherit;font-weight:700;font-size:.78rem;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:.4em .8em;cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--navy);color:#fff}
+section{padding:4.2rem 1.2rem}
+.wrap{max-width:1120px;margin:0 auto}
+.sec-head{margin-bottom:2.4rem}
+.sec-head .en-label{color:var(--accent);font-weight:600;letter-spacing:.28em;font-size:.8rem;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.05rem);margin-top:.3rem;line-height:1.45}
+.sec-head p.desc{margin-top:1rem;max-width:46em;color:#3c4451}
+.alt{background:var(--base)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.85em 1.8em;border-radius:8px;font-size:1rem}
+.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-primary:hover{background:#f6b425}
+.btn-ghost{border:2px solid #fff;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{filter:brightness(1.12)}
+/* page hero */
+.phero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.phero-inner{max-width:1120px;margin:0 auto;padding:4.5rem 1.2rem 4rem;position:relative}
+.phero .eyebrow{color:var(--sky);font-weight:600;letter-spacing:.28em;font-size:.82rem;margin-bottom:1.2rem}
+.phero h1{font-size:clamp(1.6rem,4.4vw,2.8rem);line-height:1.55;font-weight:700}
+.phero h1 .mark{background:linear-gradient(transparent 62%,var(--accent) 62%);color:#fff}
+.phero p.lead{margin-top:1.5rem;max-width:40em;color:#dbe4ef;font-size:clamp(.95rem,1.6vw,1.06rem)}
+.phero .cta-row{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.regmark{position:absolute;width:46px;height:46px;opacity:.35;pointer-events:none}
+.regmark::before,.regmark::after{content:"";position:absolute;background:var(--sky)}
+.regmark::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+.regmark::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+.regmark i{position:absolute;inset:9px;border:2px solid var(--sky);border-radius:50%}
+.rm1{top:2rem;right:3rem}.rm2{bottom:2.5rem;right:14rem}
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.8rem 1.6rem;border-top:6px solid var(--accent)}
+.card h3{font-size:1.1rem;margin-bottom:.7rem}
+.card p{font-size:.94rem;color:#3c4451}
+.tagchip{display:inline-block;background:var(--base);border-radius:99px;padding:.15em .9em;font-size:.74rem;font-weight:700;color:var(--navy);margin-bottom:.8rem}
+/* product cards on top page */
+.prod{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.9rem 1.7rem;border-top:8px solid var(--pc,var(--blue));transition:transform .15s,box-shadow .15s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(19,42,69,.12)}
+.prod .pname{font-size:1.3rem;font-weight:700;color:var(--pc,var(--blue))}
+.prod .psub{font-size:.82rem;font-weight:700;color:#6a7383;letter-spacing:.06em;display:block;margin-bottom:.7rem}
+.prod p{font-size:.93rem;color:#3c4451}
+.prod .more{display:inline-block;margin-top:1rem;font-weight:700;color:var(--pc,var(--blue))}
+/* feature rows */
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.feat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.6rem 1.4rem}
+.feat b.no{font-family:"Outfit",sans-serif;color:var(--accent);font-size:.85rem;letter-spacing:.15em;display:block}
+.feat h3{font-size:1.04rem;margin:.4rem 0 .55rem}
+.feat p{font-size:.9rem;color:#3c4451}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:1.7rem 1.4rem;text-align:center}
+.stat .num{font-family:"Outfit",sans-serif;font-size:2.1rem;font-weight:700;color:var(--orange)}
+.stat .lab{font-size:.86rem;color:#dbe4ef;margin-top:.3rem}
+.stat .note{font-size:.72rem;color:#9fb0c6;margin-top:.5rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.6rem 1.4rem;counter-increment:step}
+.step::before{content:"STEP " counter(step);font-family:"Outfit",sans-serif;font-weight:700;color:var(--accent);letter-spacing:.15em;font-size:.8rem}
+.step h3{font-size:1.03rem;margin:.4rem 0 .6rem}
+.step p{font-size:.9rem;color:#3c4451}
+/* tables */
+.profile{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.profile th,.profile td{padding:1.05rem 1.4rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.96rem}
+.profile th{width:11em;background:var(--base);font-weight:700;color:var(--navy)}
+.profile tr:last-child th,.profile tr:last-child td{border-bottom:none}
+.profile ul{list-style:none}
+.profile li{padding-left:1.2em;position:relative}
+.profile li::before{content:"";position:absolute;left:0;top:.75em;width:.55em;height:.55em;background:var(--blue);border-radius:2px}
+@media(max-width:640px){.profile th,.profile td{display:block;width:100%}.profile th{border-bottom:none;padding-bottom:.3rem}}
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;max-width:840px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.tl{position:relative;padding:0 0 1.5rem 1.2rem}
+.tl::before{content:"";position:absolute;left:-1.6rem;top:.5em;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.tl.major::before{border-color:var(--vermilion)}
+.tl time{font-family:"Outfit","BIZ UDPGothic",sans-serif;font-weight:700;color:var(--navy);display:block;font-size:.97rem}
+.tl p{font-size:.94rem;color:#2b3340}
+.tl .badge{display:inline-block;background:var(--vermilion);color:#fff;font-size:.7rem;font-weight:700;border-radius:99px;padding:.1em .8em;margin-left:.5em;vertical-align:middle}
+/* misc blocks */
+.notice{background:#fff;border:2px solid var(--vermilion);border-radius:12px;padding:1.4rem 1.6rem;font-size:.9rem;color:#2b3340;margin-top:2rem}
+.notice b{color:var(--vermilion)}
+.quoteband{background:var(--navy);color:#fff;text-align:center;padding:4rem 1.2rem}
+.quoteband h2{font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.7}
+.quoteband p{color:#dbe4ef;margin-top:1rem;max-width:42em;margin-inline:auto}
+.alertband{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.al{border-radius:12px;padding:1.6rem 1.4rem;color:#fff}
+.al h3{font-size:1.05rem;margin-bottom:.5rem}
+.al p{font-size:.9rem}
+.al.yellow{background:#8a6d00}
+.al.red{background:var(--vermilion)}
+.al.rest{background:var(--navy)}
+.credo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.credo .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.3rem}
+.credo .c b.letter{font-family:"Outfit",sans-serif;font-size:2.2rem;line-height:1;display:block;color:var(--vermilion)}
+.credo .c:nth-child(2) b.letter{color:var(--orange)}
+.credo .c:nth-child(3) b.letter{color:var(--green)}
+.credo .c:nth-child(4) b.letter{color:var(--sky)}
+.credo .c:nth-child(5) b.letter{color:var(--blue)}
+.credo .c small.enword{font-family:"Outfit",sans-serif;color:#6a7383;font-size:.75rem;letter-spacing:.12em}
+.credo .c h4{margin:.5rem 0;font-size:1rem}
+.credo .c p{font-size:.85rem;color:#3c4451}
+.mv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-bottom:2.6rem}
+.mv .box{background:#fff;border-radius:12px;padding:2rem 1.8rem;border-left:8px solid var(--blue)}
+.mv .box:nth-child(2){border-left-color:var(--green)}
+.mv .box small{display:block;color:var(--blue);font-weight:600;letter-spacing:.25em;font-size:.78rem}
+.mv .box:nth-child(2) small{color:var(--green)}
+.mv .box h3{font-size:1.12rem;margin:.5rem 0}
+.csr-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:2rem 1.8rem;margin-bottom:1.4rem}
+.csr-item h3{font-size:1.12rem;color:var(--navy);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.csr-item h3::before{content:"";width:14px;height:14px;background:var(--orange);border-radius:3px;flex:none}
+.csr-item p,.csr-item li{font-size:.94rem;color:#3c4451}
+.csr-item ul{margin:.6rem 0 0 1.4em}
+.sdg{display:inline-flex;gap:.35rem;margin-top:.9rem;flex-wrap:wrap}
+.sdg i{font-style:normal;font-family:"Outfit",sans-serif;font-weight:700;font-size:.74rem;color:#fff;background:var(--blue);border-radius:4px;padding:.2em .6em}
+.sdg i:nth-child(odd){background:var(--green)}
+.patents{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.patents span{background:var(--base);border:1px solid var(--line);border-radius:8px;padding:.4em 1em;font-size:.84rem;font-weight:700;color:var(--navy)}
+.cert{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.8rem 1.6rem}
+.cert h3{font-size:1.06rem;margin-bottom:.6rem;padding-left:.8rem;border-left:6px solid var(--green)}
+.cert p{font-size:.9rem;color:#3c4451}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.contact-info{background:var(--navy);color:#fff;border-radius:12px;padding:2.2rem 2rem}
+.contact-info h3{color:var(--orange);margin-bottom:1rem;font-size:1.1rem}
+.contact-info p{font-size:.96rem;margin-bottom:.7rem}
+.contact-info a{color:var(--sky)}
+.tel-big{font-family:"Outfit",sans-serif;font-size:1.7rem;font-weight:700}
+.hours{margin-top:1.4rem;border-top:1px solid rgba(255,255,255,.25);padding-top:1.2rem;font-size:.9rem}
+form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:2.2rem 2rem}
+form label{display:block;font-weight:700;margin:1.1rem 0 .35rem;font-size:.95rem}
+form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;font-family:inherit;font-size:1rem;padding:.7em .9em;border:2px solid var(--line);border-radius:8px;background:#fff}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--blue);outline:none}
+form .req{color:var(--vermilion);font-size:.78rem;margin-left:.4em}
+form button{margin-top:1.6rem;width:100%;font-family:inherit;font-size:1.05rem;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:.95em;cursor:pointer}
+form button:hover{background:#005c90}
+.form-note{font-size:.82rem;color:#6a7383;margin-top:.8rem}
+/* CTA band */
+.ctaband{background:var(--accent);color:#fff;text-align:center;padding:3.6rem 1.2rem}
+.ctaband h2{font-size:clamp(1.3rem,3vw,1.8rem)}
+.ctaband p{margin:.8rem auto 1.6rem;max-width:38em;color:rgba(255,255,255,.92)}
+.ctaband .btn{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#c9d1dc;padding:3rem 1.2rem 2rem}
+.foot-inner{max-width:1120px;margin:0 auto}
+.foot-inner .fbrand{color:#fff;font-weight:700;font-size:1.1rem}
+.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.6rem;margin:1.4rem 0}
+.foot-cols h4{color:#fff;font-size:.86rem;letter-spacing:.1em;margin-bottom:.6rem}
+.foot-cols ul{list-style:none}
+.foot-cols a{color:#c9d1dc;text-decoration:none;font-size:.88rem;line-height:2}
+.foot-cols a:hover{color:#fff;text-decoration:underline}
+.foot-sns{display:flex;gap:1rem;margin-bottom:1.4rem}
+.foot-sns a{color:#fff;border:1px solid #4a5568;border-radius:8px;padding:.4em 1em;text-decoration:none;font-size:.85rem;font-weight:700}
+.copyright{font-size:.8rem;color:#8b95a5;border-top:1px solid #333d4d;padding-top:1.4rem}
+.mud-note{background:#0e2036;border-radius:10px;padding:1.2rem 1.4rem;font-size:.84rem;margin-bottom:1.8rem;border-left:6px solid var(--orange)}
+.breadcrumb{max-width:1120px;margin:0 auto;padding:1rem 1.2rem 0;font-size:.82rem;color:#6a7383}
+.breadcrumb a{color:#6a7383}
+/* images */
+img{max-width:100%;height:auto;display:block}
+.pimg{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(19,42,69,.08)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2.4rem;align-items:center}
+.split .pimg{margin:0}
+.phero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+@media(max-width:860px){.phero-grid{grid-template-columns:1fr}.phero-grid .heroimg{display:none}}
+.heroimg{border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.heroimg img{width:100%}
+.mockwrap{text-align:center}
+.mockwrap img{margin:0 auto;max-width:420px}
+.prod .prod-thumb{border-radius:10px;margin-bottom:1.1rem;border:1px solid var(--line)}
+figure{margin:0}
+figcaption{font-size:.78rem;color:#6a7383;margin-top:.5rem;text-align:center}
+</style>
+<style>:root{--accent:var(--vermilion)}</style>
+<script type="application/ld+json">{
+  "@context":"https://schema.org","@type":"Organization",
+  "name":"株式会社D&Pメディア","alternateName":"D&P Media Co., Inc.",
+  "url":"https://www.dandpmedia.biz/","logo":"https://www.dandpmedia.biz/images/ogp.svg",
+  "foundingDate":"1973-10-01",
+  "address":{"@type":"PostalAddress","postalCode":"266-0002","addressRegion":"千葉県","addressLocality":"千葉市緑区","streetAddress":"平山町176-1","addressCountry":"JP"},
+  "telephone":"+81-43-228-3413","email":"diprint@chiba.email.ne.jp",
+  "sameAs":["https://www.facebook.com/p/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEDP%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2-100064154165543/","https://twitter.com/DP31491446"],
+  "description":"特許技術「動的色彩モーフィング色覚検査」を核としたヘルステック事業と、印刷・メディアユニバーサルデザイン事業を展開する千葉市の企業。"
+}</script>
+<script type="application/ld+json">{
+  "@context":"https://schema.org","@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.dandpmedia.biz/"},
+    {"@type":"ListItem","position":2,"name":"NouKan","item":"https://www.dandpmedia.biz/noukan.html"}
+  ]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NouKan(ノウカン)","applicationCategory":"HealthApplication","operatingSystem":"Web (PWA)","description":"出退勤の数分で脳疲労を可視化する勤怠記録付き脳疲労チェックアプリ。3段階アラートで現場の安全を支援。","url":"https://www.dandpmedia.biz/noukan.html","publisher":{"@type":"Organization","name":"株式会社D&Pメディア"}}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">本文へスキップ</a>
+<div class="colorbar" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span><span class="c6"></span></div>
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <b>株式会社D&amp;Pメディア</b>
+      <small class="en">COLOR × BRAIN — HEALTH TECH &amp; MEDIA UNIVERSAL DESIGN</small>
+    </a>
+    <nav aria-label="メインメニュー"><ul><li><a href="index.html">ホーム</a></li><li><a href="technology.html">独自技術</a></li><li><a href="noukatsu.html">まいにち脳活</a></li><li><a href="noukan.html" aria-current="page">NouKan</a></li><li><a href="irodori.html">IRODORI</a></li><li><a href="irodori-letter.html">いろどりレター</a></li><li><a href="printing.html">印刷・MUD</a></li><li><a href="company.html">会社情報</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <div class="tools"><button class="fsToggle" aria-pressed="false" title="文字サイズを大きくする">文字サイズ 大</button></div>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phero">
+  <div class="regmark rm1" aria-hidden="true"><i></i></div>
+  <div class="phero-inner">
+    <div class="phero-grid">
+      <div>
+        <p class="eyebrow en">NOUKAN — BRAIN FATIGUE × ATTENDANCE</p>
+        <h1>NouKan(ノウカン)<br><span class="mark">気づかない疲労が、事故になる前に。</span></h1>
+        <p class="lead">出勤時と退勤時、わずかな時間の脳疲労チェックを勤怠記録と一体化。本人の自覚に頼らない客観データで、疲労の蓄積を可視化する——運輸・物流など「疲労が重大事故に直結する現場」のための、勤怠記録付き脳疲労チェックアプリです。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contact.html">パイロット導入のご相談</a>
+          <a class="btn btn-ghost" href="#alert">アラートの仕組み</a>
+        </div>
+      </div>
+      <div class="mockwrap"><img src="images/mock-noukan.svg" alt="NouKanアプリの画面イメージ:疲労アラートと出退勤打刻ボタン" width="600" height="740"></div>
+    </div>
+  </div>
+  <div class="colorbar" aria-hidden="true"><span class="c5"></span><span class="c4"></span><span class="c3"></span><span class="c2"></span><span class="c1"></span><span class="c6"></span></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en-label en">PROBLEM</span>
+      <h2>「大丈夫です」は、あてにならない。</h2>
+      <p class="desc">疲労による判断力・注意力の低下は、本人がもっとも気づきにくいリスクです。点呼での自己申告や顔色の確認だけでは、蓄積した脳疲労は見抜けません。ひとたび事故が起きれば、従業員の命はもちろん、賠償・保険料・行政処分・信用と、組織が失うものは計り知れません。</p>
+    </div>
+    <figure style="margin-bottom:2rem"><img class="pimg" src="images/photo-driver.jpg" alt="出発前に荷物の積み込みを行う配送トラックとドライバー" width="1200" height="800" loading="lazy"></figure>
+    <div class="frow">
+      <div class="feat"><b class="no en">01</b><h3>出退勤とセットで測定</h3><p>打刻の流れの中で、出勤前は約1分、退勤後も数分のチェックを実施。反応速度(PVT)と色覚感度(特許技術)を組み合わせ、その日のコンディションを客観的に記録します。</p></div>
+      <div class="feat"><b class="no en">02</b><h3>個人のベースラインと比較</h3><p>他人との比較ではなく「その人のいつも」との差分を検出。日々のゆらぎと危険な蓄積を区別します。</p></div>
+      <div class="feat"><b class="no en">03</b><h3>管理者ダッシュボード</h3><p>チーム全体の疲労傾向を俯瞰し、配車・シフト判断の材料に。CSV出力で安全管理記録・監査にも対応します。</p></div>
+      <div class="feat"><b class="no en">04</b><h3>高い測定信頼性</h3><p>先行パイロットにおいて、反応課題の折半信頼性 ρ=0.97 という高い一貫性を確認(自社パイロットデータ)。短時間でも安定した測定を実現しています。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="alert">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en-label en">3-TIER ALERT</span>
+      <h2>3段階アラートで、判断を仕組みにする</h2>
+      <p class="desc">「疲れていそうだから休ませる」という属人的な判断を、データに基づくルールへ。管理者が迷わないための3段階の仕組みです。</p>
+    </div>
+    <div class="alertband">
+      <div class="al yellow"><h3>イエロー:注意</h3><p>ベースラインからの軽度な低下を検知。本人への声かけと経過観察を促します。</p></div>
+      <div class="al red"><h3>レッド:警告</h3><p>明確な低下または連続した悪化を検知。業務内容の調整・面談などの対応を推奨します。</p></div>
+      <div class="al rest"><h3>休息推奨:強制力のある運用へ</h3><p>基準を超えた場合は休息を組み込む運用ルールを企業ごとに設計。「休ませる根拠」をデータが支えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en-label en">FOR WHOM</span>
+      <h2>想定される導入先</h2>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="tagchip">運輸・物流</span><h3>ドライバーの安全管理</h3><p>点呼と組み合わせた疲労の見える化で、居眠り・漫然運転リスクの低減に。ドライバーIDと紐づけたデータ管理が可能です。</p></div>
+      <div class="card"><span class="tagchip">保険</span><h3>保険会社との連携</h3><p>疲労管理の実施をリスク低減の取り組みとして評価する、新しい保険商品・割引スキームの共同開発パートナーを募集しています。</p></div>
+      <div class="card"><span class="tagchip">現場作業</span><h3>建設・製造・医療・介護</h3><p>ヒューマンエラーが重大事故につながるあらゆる現場で、交代勤務者の疲労蓄積の把握に活用いただけます。</p></div>
+    </div>
+    <div class="notice"><b>ご注意:</b>NouKanは医療機器ではありません。疲労や体調の異常を診断するものではなく、安全管理を支援するセルフチェック・記録ツールです。</div>
+  </div>
+</section>
+
+<div class="ctaband">
+  <h2>パイロット導入企業・保険パートナーを募集しています</h2>
+  <p>小規模なフェーズ実証からスタートできます。運輸・物流・保険業界の皆さま、まずはご相談ください。</p>
+  <a class="btn" href="contact.html">お問い合わせ</a>
+</div>
+
+</main>
+
+<div class="colorbar" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span><span class="c6"></span></div>
+<footer>
+  <div class="foot-inner">
+    <div class="mud-note">このウェブサイトは、メディアユニバーサルデザイン(MUD)の考え方に基づき、カラーユニバーサルデザイン推奨配色・UDフォント(BIZ UDPゴシック)・文字サイズ切替・キーボード操作対応で設計しています。</div>
+    <p class="fbrand">株式会社D&amp;Pメディア</p>
+    <div class="foot-cols">
+      <div><h4 class="en">SOLUTIONS</h4><ul>
+        <li><a href="technology.html">動的色彩モーフィング技術</a></li>
+        <li><a href="noukatsu.html">まいにち脳活</a></li>
+        <li><a href="noukan.html">NouKan(ノウカン)</a></li>
+        <li><a href="irodori.html">IRODORI</a></li>
+        <li><a href="irodori-letter.html">いろどりレター</a></li>
+      </ul></div>
+      <div><h4 class="en">BUSINESS</h4><ul>
+        <li><a href="printing.html">印刷・MUD事業</a></li>
+        <li><a href="printing.html#mucd">MUCDジャッジ / AnotherVision</a></li>
+      </ul></div>
+      <div><h4 class="en">COMPANY</h4><ul>
+        <li><a href="company.html">会社概要・沿革</a></li>
+        <li><a href="company.html#cert">取得認定</a></li>
+        <li><a href="csr.html">CSR活動</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-sns">
+      <a href="https://www.facebook.com/p/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEDP%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2-100064154165543/" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/DP31491446" rel="noopener">X (Twitter)</a>
+    </div>
+    <p class="copyright en">Copyright © D&amp;P Media Co., Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.fsToggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var on=document.body.classList.toggle('large');
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent=on?'文字サイズ 標準':'文字サイズ 大';
+  });
+});
+</script>
+
+</body>
+</html>
