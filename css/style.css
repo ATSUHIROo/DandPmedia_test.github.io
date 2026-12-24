@@ -200,6 +200,7 @@ img{max-width:100%;height:auto;display:block}
 .prod .prod-thumb{border-radius:10px;margin-bottom:1.1rem;border:1px solid var(--line)}
 figure{margin:0}
 figcaption{font-size:.78rem;color:#6a7383;margin-top:.5rem;text-align:center}
+.ai-note{font-size:.72rem;color:#6a7383;text-align:right;margin-top:.4rem}
 
 /* ページごとのアクセントカラー（bodyのclassで指定） */
 .accent-orange{--accent:var(--orange)}
