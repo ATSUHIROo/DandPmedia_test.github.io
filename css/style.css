@@ -207,3 +207,7 @@ figcaption{font-size:.78rem;color:#6a7383;margin-top:.5rem;text-align:center}
 .accent-green{--accent:var(--green)}
 .accent-vermilion{--accent:var(--vermilion)}
 .accent-blue{--accent:var(--blue)}
+
+/* 見出しの文節単位改行と行長の均等化(1〜2文字だけの行を防ぐ) */
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+.desc,.lead{text-wrap:pretty}
